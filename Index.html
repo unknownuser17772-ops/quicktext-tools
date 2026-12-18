@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="ToolNest offers free online calculators and useful tools. Calculate your age, count words, calculate percentages and more.">
+<title>ToolNest - Free Online Tools</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f7fb;color:#172033}
+header{background:#172554;color:white;padding:25px 16px;text-align:center}
+header h1{margin:0;font-size:30px}
+header p{color:#dbeafe}
+.search{width:90%;max-width:500px;padding:14px;border:0;border-radius:9px;font-size:16px}
+main{max-width:900px;margin:25px auto;padding:12px}
+h2{text-align:center}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:14px}
+.card{background:white;border-radius:12px;padding:18px;text-align:center;box-shadow:0 2px 10px #00000010;cursor:pointer}
+.card:hover{border:1px solid #2563eb}
+.card span{font-size:27px}
+.card h3{font-size:16px}
+.panel{display:none;background:white;padding:22px;border-radius:12px;margin-top:22px;box-shadow:0 2px 10px #00000010}
+.panel.active{display:block}
+input{width:100%;padding:12px;margin:8px 0;border:1px solid #ccd3df;border-radius:7px;font-size:16px}
+button{background:#2563eb;color:white;border:0;padding:12px 18px;border-radius:7px;font-size:15px;cursor:pointer;margin:5px 0}
+button:hover{background:#1d4ed8}
+.result{background:#eff6ff;padding:12px;border-radius:8px;margin-top:12px;overflow-wrap:anywhere}
+.back{background:#475569}
+footer{text-align:center;padding:30px;color:#64748b}
+footer a{color:#2563eb;margin:8px}
+</style>
+</head>
+<body>
+<header>
+<h1>ToolNest</h1>
+<p>Free online tools for everyday life</p>
+<input class="search" id="search" placeholder="Search for a tool..." oninput="searchTools()">
+</header>
+
+<main>
+<h2>Explore Free Tools</h2>
+<div class="tools" id="tools">
+<div class="card" data-name="word counter" onclick="show('word')"><span>📝</span><h3>Word Counter</h3></div>
+<div class="card" data-name="age calculator" onclick="show('age')"><span>🎂</span><h3>Age Calculator</h3></div>
+<div class="card" data-name="percentage calculator" onclick="show('percent')"><span>📊</span><h3>Percentage Calculator</h3></div>
+<div class="card" data-name="bmi calculator" onclick="show('bmi')"><span>⚖️</span><h3>BMI Calculator</h3></div>
+<div class="card" data-name="password generator" onclick="show('password')"><span>🔐</span><h3>Password Generator</h3></div>
+</div>
+
+<section class="panel" id="word">
+<h2>Word Counter</h2>
+<p>Enter or paste your text below.</p>
+<input id="words" placeholder="Type your text here..." oninput="countWords()">
+<div class="result" id="wordResult">Words: 0 | Characters: 0</div>
+</section>
+
+<section class="panel" id="age">
+<h2>Age Calculator</h2>
+<p>Select your date of birth.</p>
+<input type="date" id="birth">
+<button onclick="calcAge()">Calculate Age</button>
+<div class="result" id="ageResult">Your age will appear here.</div>
+</section>
+
+<section class="panel" id="percent">
+<h2>Percentage Calculator</h2>
+<p>Find a percentage of a number.</p>
+<input type="number" id="pct" placeholder="Percentage (%)">
+<input type="number" id="number" placeholder="Number">
+<button onclick="calcPercent()">Calculate</button>
+<div class="result" id="percentResult">Your answer will appear here.</div>
+</section>
+
+<section class="panel" id="bmi">
+<h2>BMI Calculator</h2>
+<p>Enter your weight and height.</p>
+<input type="number" id="weight" placeholder="Weight in kilograms">
+<input type="number" id="height" placeholder="Height in centimeters">
+<button onclick="calcBMI()">Calculate BMI</button>
+<div class="result" id="bmiResult">Your BMI will appear here.</div>
+</section>
+
+<section class="panel" id="password">
+<h2>Password Generator</h2>
+<p>Choose your password length.</p>
+<input type="number" id="length" value="16" min="8" max="64">
+<button onclick="makePassword()">Generate Password</button>
+<div class="result" id="passwordResult">Your password will appear here.</div>
+<button onclick="copyPassword()">Copy Password</button>
+</section>
+
+<button class="back" onclick="closeTools()">Back to all tools</button>
+
+<h2>About ToolNest</h2>
+<p>ToolNest provides simple and free online tools to help with everyday calculations and tasks. Our goal is to make useful tools accessible to everyone.</p>
+</main>
+
+<footer>
+<p>© 2026 ToolNest. All rights reserved.</p>
+<a href="privacy.html">Privacy Policy</a>
+<a href="contact.html">Contact</a>
+</footer>
+
+<script>
+function show(id){
+document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.getElementById(id).scrollIntoView({behavior:'smooth'});
+}
+function closeTools(){
+document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+document.getElementById('tools').scrollIntoView({behavior:'smooth'});
+}
+function searchTools(){
+let q=document.getElementById('search').value.toLowerCase();
+document.querySelectorAll('.card').forEach(c=>{
+c.style.display=c.dataset.name.includes(q)?'block':'none';
+});
+}
+function countWords(){
+let t=document.getElementById('words').value.trim();
+let words=t?t.split(/\s+/).length:0;
+document.getElementById('wordResult').textContent=
+'Words: '+words+' | Characters: '+document.getElementById('words').value.length;
+}
+function calcAge(){
+let v=document.getElementById('birth').value;
+if(!v)return alert('Select your birth date');
+let b=new Date(v+'T00:00:00');
+let now=new Date();
+if(b>now)return alert('Birth date cannot be in the future');
+let y=now.getFullYear()-b.getFullYear();
+let m=now.getMonth()-b.getMonth();
+let d=now.getDate()-b.getDate();
+if(d<0){m--;d+=new Date(now.getFullYear(),now.getMonth(),0).getDate()}
+if(m<0){y--;m+=12}
+document.getElementById('ageResult').textContent=
+y+' years, '+m+' months and '+d+' days';
+}
+function calcPercent(){
+let p=Number(document.getElementById('pct').value);
+let n=Number(document.getElementById('number').value);
+if(document.getElementById('pct').value===''||document.getElementById('number').value===''||!Number.isFinite(p)||!Number.isFinite(n))return alert('Enter both numbers');
+document.getElementById('percentResult').textContent=
+p+'% of '+n+' = '+(p*n/100);
+}
+function calcBMI(){
+let w=Number(document.getElementById('weight').value);
+let h=Number(document.getElementById('height').value)/100;
+if(w<=0||h<=0||!Number.isFinite(w)||!Number.isFinite(h))return alert('Enter valid measurements');
+let bmi=w/(h*h);
+let category=bmi<18.5?'Below standard adult range':bmi<25?'Within standard adult range':bmi<30?'Above standard adult range':'High adult BMI range';
+document.getElementById('bmiResult').textContent=
+'BMI: '+bmi.toFixed(1)+' - '+category+'. This is a screening estimate, not a diagnosis.';
+}
+function makePassword(){
+let len=Number(document.getElementById('length').value);
+if(!Number.isInteger(len)||len<8||len>64)return alert('Choose a length from 8 to 64');
+let chars='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*';
+let bytes=new Uint8Array(len);
+crypto.getRandomValues(bytes);
+let result=Array.from(bytes,b=>chars[b%chars.length]).join('');
+document.getElementById('passwordResult').textContent=result;
+}
+function copyPassword(){
+let p=document.getElementById('passwordResult').textContent;
+if(!p||p==='Your password will appear here.')return;
+navigator.clipboard.writeText(p).then(()=>alert('Password copied')).catch(()=>alert('Please select and copy the password manually'));
+}
+</script>
+</body>
+</html>
